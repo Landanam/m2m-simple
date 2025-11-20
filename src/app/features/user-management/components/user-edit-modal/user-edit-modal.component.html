@@ -1,0 +1,27 @@
+<div class="modal-overlay" (click)="close.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Account Information</h2>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div>
+        <label>First Name</label>
+        <input formControlName="firstName" />
+      </div>
+      <div>
+        <label>Last Name</label>
+        <input formControlName="lastName" />
+      </div>
+      <div>
+        <label>Username</label>
+        <input formControlName="username" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input type="password" formControlName="password" />
+      </div>
+      <div class="actions">
+        <button type="button" (click)="close.emit()">Cancel</button>
+        <button type="submit" [disabled]="form.invalid">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

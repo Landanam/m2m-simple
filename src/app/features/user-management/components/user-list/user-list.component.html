@@ -1,0 +1,32 @@
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Created At</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of users(); track user.id) {
+      <tr (click)="openModal(user)">
+        <td>
+          {{ user.id }}
+          @if (isNewUser(user.createdAt)) {
+            <span class="new-badge">New User</span>
+          }
+        </td>
+        <td>{{ user.firstName }}</td>
+        <td>{{ user.lastName }}</td>
+        <td>{{ user.createdAt | date:'medium' }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+@if (selectedUser()) {
+  <app-user-edit-modal 
+    [user]="selectedUser()!" 
+    (close)="selectedUser.set(null)"
+    (saved)="onUserSaved($event)" />
+}
